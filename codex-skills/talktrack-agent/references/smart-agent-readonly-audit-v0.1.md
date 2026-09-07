@@ -2,7 +2,11 @@
 
 Use this reference when the user asks for a Shandian admin IVR smart-Agent health check, read-only audit, scorecard, or scoring pilot.
 
-This scorer is for `talktrack-agent` smart Agent / smart-node work. It is not a replacement for `talktrack-master`, which owns ordinary nodes, system TTS, knowledge-base answer TTS, NLP / KB matching, and ordinary-node large-model intent analysis 2.0.
+This scorer is for `talktrack-agent` smart Agent / smart-node work, including smart-Agent FAQ matching. It is not a replacement for `talktrack-master`, which owns ordinary nodes, system TTS, ordinary knowledge-base answer TTS, regex/keyword matching, and ordinary-node large-model intent analysis 2.0.
+
+## Optional Feature Observations (v0.2.0)
+
+Only examine new modules actually requested or configured: KB insertion/FAQ boundaries, Function contract and missing-result handling, dialogue versus analysis field catalogs, output-contract ownership, and relevant waiting/interruption settings. Use the respective references. Followup inspection does not authorize reassignment or completion. No points are deducted merely because an optional feature is absent, and this addition does not change the existing 100-point rubric. Mark unknown API mappings and runtime results as unverified, not failed or passed by assumption. Do not click a feature switch or run a tool service to perform a read-only audit.
 
 ## Hard Boundary
 

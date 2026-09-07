@@ -2,6 +2,12 @@
 
 Formerly `sd-admin-ivr-config`.
 
+Current release: **v0.2.0**. [Open the Skill](codex-skills/talktrack-agent/SKILL.md).
+
+Adds domestic smart-Agent FAQ knowledge bases, Function tools, separate real-time and post-call fields, interaction/ASR tuning and call-followup guidance. New feature API mappings remain explicitly unverified until inspected in the target environment; the bundled creation script does not automatically configure these new modules.
+
+One shared Skill supports Astra, Sol 5.6 and Terra executors without changing the IVR's model. See [executor workflow and reproducible cases](codex-skills/talktrack-agent/references/executor-compatibility-v0.1.md). Offline model-case evaluation is distinct from live API, page-save or voice-call acceptance.
+
 `TalkTrack-Agent` is the TalkTrack-series Codex skill for Shandian Intelligent smart-Agent work:
 
 - arbitrary source-document to outbound smart-Agent prompt drafting
@@ -14,7 +20,7 @@ Formerly `sd-admin-ivr-config`.
 
 Companion skills:
 
-- `talktrack-master`: ordinary nodes, jump/end nodes, system TTS, knowledge-base answers, NLP / KB matching, ordinary-node 2.0, and text-debug regression
+- `talktrack-master`: ordinary nodes, jump/end nodes, system TTS, ordinary knowledge-base answers, regex/keyword matching, ordinary-node 2.0, and text-debug regression
 - `talktrack-distillation`: transcript and call-material distillation into reusable AI Voice Agent assets
 
 Install/use path in this repository:

@@ -6,6 +6,10 @@ Source basis: Feishu document `【智能信息采集】功能说明书` read thr
 
 ## What It Does
 
+2026-09-07 manual reconciliation: real-time collection writes dialogue fields; post-call extraction uses a separate analysis-field catalog (see `post-call-analysis-v0.1.md`). A Function result is not automatically persisted in either catalog; map it deliberately when the business task requires that result in call details.
+
+The newer manual's example still includes a handwritten output-format section. Adopt its collection behavior, not that duplicate format block: under the verified domestic platform constraint, `{collectParam}` appears once and `intent`, inline `param` and `waitAsk` share one result JSON. Keep business order, interruptions, corrections and terminal triggers in the business prompt. See `output-format-constraint-v0.1.md`; preserve unverified overseas behavior.
+
 智能信息采集 is a smart-Agent-node capability.
 
 When enabled, after each round of conversation between the smart Agent and the user, the system calls a model to analyze the conversation content and the model output, extracts configured business fields, and writes the extracted results to:

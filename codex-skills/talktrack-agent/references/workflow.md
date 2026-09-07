@@ -1,5 +1,19 @@
 # Shandian Admin IVR Workflow Reference
 
+## Scenario Feature Workflow (v0.2.0)
+
+Before the creation/import steps below, separate business Prompt, fixed FAQ, external tools, dialogue fields, analysis fields and human followup. Load only the matching references listed in SKILL.md. Draft/read-only tasks do not enter the write steps below.
+
+For new domestic features without a verified API mapping:
+
+1. Identify the requested setting, exact target/environment and existing configuration. Do not use historical tokens or example service addresses.
+2. Inspect current frontend definitions or the appropriate page control and its request shape. For Agent KB, enabling matching exposes the insertion button below the prompt; use its actual inserted text, not a guessed placeholder. Do not save a real IVR merely to discover a contract during read-only work.
+3. Record only verified operation/method, field path, value type, variable namespace, returned identifiers and observed readback. Distinguish configured values from runtime behavior. Missing mappings can remain design-only while independent work continues.
+4. For an authorized configuration task, patch only verified fields on a fresh snapshot. Retain ports, geometry, edges, existing business settings and current-IVR references. Apply the existing three-copy and page-save checks where node/graph fields are changed.
+5. Report what was designed, configured, read back, page-save checked and voice-tested separately. Model-case tests do not substitute for real product execution.
+
+The bundled `create_doushen_real_prompt_ivr.py` supports its existing prompt/model/collection/output-format and canvas validation path; v0.2.0 does not add speculative Function, smart KB, ASR, analysis or followup API flags. Reuse `validate_frontend_intent_lists`, `validate_intent_ownership` and `validate_output_format_constraint` for their existing contracts, not as validators for unverified feature schemas. Feature controls not needed by the task remain unchanged.
+
 ## Auth
 
 Default: do not login.

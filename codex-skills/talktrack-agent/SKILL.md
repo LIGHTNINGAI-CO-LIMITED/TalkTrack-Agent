@@ -1,10 +1,10 @@
 ---
 name: talktrack-agent
-version: v0.1.26
+version: v0.2.0
 github_repo: LIGHTNINGAI-CO-LIMITED/TalkTrack-Agent
 github_path: codex-skills/talktrack-agent
 github_branch: main
-description: Use when configuring, creating, updating, validating, troubleshooting, read-only scoring, or drafting outbound smart-Agent prompts for Shandian Intelligent admin IVR workflows on the domestic backend ai.sd6g.com:1904 or overseas backend ai.tbot360.com, especially tasks involving arbitrary source-document to outbound prompt generation, 话术配置, 智能Agent/智能节点, 智能信息采集, 对话字段, collectParam, 输出格式约束, llmNodeOutputFormatConstraintEnabled, Agentintentlist, /api/web IVR APIs, sceneList/sceneListFrontend, prompt Markdown import, llmNodeModelConfig, intent/port mapping, terminal/hangup intents, smart-Agent audit scoring, or direct Bearer token API calls without logging in. For ordinary-node TalkTrack-Master work, use the talktrack-master skill instead.
+description: Configure, draft, import, validate and troubleshoot Shandian smart-Agent IVR prompts, collection/dialogue fields, output constraints, intent/port mappings and canvas saving. Includes domestic smart-Agent FAQ knowledge bases, Function tools, turn-taking/ASR guidance, post-call analysis fields and call-followup guidance. Supports existing domestic/overseas token API workflows; new feature contracts require environment-specific verification. Use talktrack-master for ordinary/jump-node flows.
 ---
 
 # TalkTrack-Agent
@@ -21,7 +21,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "D:\闪电智能\tools\talkt
 
 If preflight fails because the local skill is stale and the local GitHub mirror under `D:\闪电智能\github\TalkTrack-Agent` is trusted/current, run the same preflight with `-InstallFromLocalRepo` and re-check. Do not request backend write authorization until preflight prints `PREFLIGHT_PASS`.
 
-At the start of any task using this skill, run the bundled update check:
+At the start of a normal task using this skill, run the bundled update check. For an explicitly offline candidate-Skill evaluation using only local synthetic fixtures and no business APIs, record the candidate version/hash instead; this testing exception never waives the backend-write preflight or version requirements.
 
 ```powershell
 python "C:\Users\luona\.codex\skills\talktrack-agent\scripts\check_skill_update.py" --check
@@ -60,8 +60,25 @@ If the local old version does not have `bootstrap_update_talktrack_agent.ps1`, p
 ## Boundary
 
 - Use this skill for smart Agent / smart-node work: arbitrary source-document to outbound prompt drafting, IVR creation, prompt import, `llmNodeModelConfig`, smart information collection / dialogue fields / `{collectParam}`, intent rules, graph port mappings, terminal / hangup intents, and read-only smart-Agent audits.
-- Use `talktrack-master` for TalkTrack-Master ordinary-node work: normal / jump / end nodes, system TTS, knowledge-base answer TTS, NLP / knowledge-base matching, and ordinary-node large-model intent analysis 2.0.
+- Use `talktrack-master` for ordinary-node work: normal / jump / end nodes, system TTS, ordinary knowledge-base answer TTS, regex/keyword matching, and ordinary-node large-model intent analysis 2.0. Smart-Agent fixed-FAQ knowledge matching belongs here, not to Master.
 - When one request mixes both layers, split the work by ownership and state which skill owns each layer before reading or writing backend data.
+
+## Scenario Features and Executor Compatibility
+
+Use the same skill and shared scripts with Astra, Sol 5.6 or Terra. These are Codex execution models, not IVR model settings; do not switch either model on the user's behalf. Read `references/executor-compatibility-v0.1.md` for shared workflow and test cases.
+
+Choose only features needed by the user's scenario. The following guidance is based on domestic product documents reviewed on 2026-09-07, not a live API certification. Preserve existing overseas behavior; verify overseas contracts before adapting new features. Unverified fields are not payload templates.
+
+| Need | Read | Configuration owner |
+| --- | --- | --- |
+| Stable FAQs, then resume the current conversation | `references/smart-agent-knowledge-base-v0.1.md` | Smart-Agent KB, not main-flow routing |
+| External lookup or business tool | `references/function-tools-v0.1.md` | Function service contract |
+| Record answers during the call | `references/smart-information-collection-v0.1.md` | Dialogue-variable library and collection |
+| Summarize/extract after the call | `references/post-call-analysis-v0.1.md` | Analysis-field catalog, separate result format |
+| Unfinished speech, noise, interruption or ASR tuning | `references/turn-taking-and-asr-v0.1.md` | Relevant interaction setting, not a global preset |
+| Hand over calls to coworkers | `references/call-followup-v0.1.md` | Explicit followup task, not automatic IVR creation cleanup |
+
+For document drafting and read-only work, stay in that scope. Assignment, reassignment, permissions and marking followup complete are separate business mutations. Feature guidance does not authorize them. Reuse the existing creation-script validators for confirmed canvas/output contracts; do not rebuild graph ports or invent unknown feature API keys. Read `references/workflow.md` for contract discovery and supported script coverage.
 
 ## Non-Negotiables
 

@@ -4,6 +4,8 @@ Use this reference when creating, importing, migrating, auditing, or debugging a
 
 ## Backend Contract
 
+Scope: this contract is the smart Agent's real-time conversational output. A Function service response and post-call analysis `{"result":"...","param":[...]}` have their own contracts; do not append `{Agentintentlist}` or force real-time `intent`/`waitAsk` into a post-call extractor. Tool results do not constitute another conversational JSON tail. When collection is active, follow the existing single-result-JSON rule below. A source manual containing legacy output rules is not a reason to duplicate them in the business prompt.
+
 The domestic smart-Agent node has two output-constraint fields:
 
 ```json
