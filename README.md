@@ -2,9 +2,11 @@
 
 Formerly `sd-admin-ivr-config`.
 
-Current release: **v0.2.0**. [Open the Skill](codex-skills/talktrack-agent/SKILL.md).
+Current release: **v0.3.0**. [Open the Skill](codex-skills/talktrack-agent/SKILL.md).
 
-Adds domestic smart-Agent FAQ knowledge bases, Function tools, separate real-time and post-call fields, interaction/ASR tuning and call-followup guidance. New feature API mappings remain explicitly unverified until inspected in the target environment; the bundled creation script does not automatically configure these new modules.
+When revising an existing smart node, archive the current prompt, compare the final write candidate and relevant configuration, and verify the readback. Both TalkTrack skills use the same local node history. See [prompt revision and regression](codex-skills/talktrack-agent/references/prompt-regression.md).
+
+Version 0.2.0 added domestic smart-Agent FAQ knowledge bases, Function tools, separate real-time and post-call fields, interaction/ASR tuning and call-followup guidance. New feature API mappings remain explicitly unverified until inspected in the target environment; the bundled creation script does not automatically configure these new modules.
 
 One shared Skill supports Astra, Sol 5.6 and Terra executors without changing the IVR's model. See [executor workflow and reproducible cases](codex-skills/talktrack-agent/references/executor-compatibility-v0.1.md). Offline model-case evaluation is distinct from live API, page-save or voice-call acceptance.
 

@@ -1,6 +1,6 @@
 ---
 name: talktrack-agent
-version: v0.2.0
+version: v0.3.0
 github_repo: LIGHTNINGAI-CO-LIMITED/TalkTrack-Agent
 github_path: codex-skills/talktrack-agent
 github_branch: main
@@ -58,6 +58,8 @@ If the local old version does not have `bootstrap_update_talktrack_agent.ps1`, p
 `D:\ObsidianVault\闪电智能知识库\20-Skills\talktrack-agent\TalkTrack-Agent_v0.1.10_旧版自救升级提示词_20260519.md`
 
 ## Boundary
+
+For an existing smart-node prompt optimization, replacement/import, or output migration affecting its behavior, follow [existing prompt revision and regression](references/prompt-regression.md) from the initial readback. For a local-only revision, mark the baseline local. Reuse the node history even when the author used talktrack-prompt, and complete it yourself on direct Agent requests. Read-only audits may consult existing records.
 
 - Use this skill for smart Agent / smart-node work: arbitrary source-document to outbound prompt drafting, IVR creation, prompt import, `llmNodeModelConfig`, smart information collection / dialogue fields / `{collectParam}`, intent rules, graph port mappings, terminal / hangup intents, and read-only smart-Agent audits.
 - Use `talktrack-master` for ordinary-node work: normal / jump / end nodes, system TTS, ordinary knowledge-base answer TTS, regex/keyword matching, and ordinary-node large-model intent analysis 2.0. Smart-Agent fixed-FAQ knowledge matching belongs here, not to Master.
@@ -135,6 +137,7 @@ For document drafting and read-only work, stay in that scope. Assignment, reassi
 8. If the task involves lead qualification, customer identity, appointment, company, budget, service choice, or other structured follow-up data, read `references/smart-information-collection-v0.1.md`, infer collection fields from the scene, and add `{collectParam}` exactly once to the prompt package. The field list must be generated from the current scene, not copied from a fixed template. If backend writes are authorized, first create/select the approved fields in `变量管理 -> 对话字段`, re-read the variable list, then enable the front-page 智能信息采集 switch (`llmNodeCollectParamEnabled=1`) and configure `llmNodeCollectParamList` with the real positive IDs returned by the variable list.
 9. Import prompt Markdown as UTF-8. On new or updated domestic smart Agents, remove only safely bounded legacy output-format blocks, keep the business prompt free of `{Agentintentlist}`, and enable the platform constraint. If the migrated prompt is under 14,500 characters, write it unchanged; only compact when it is 14,500+ characters or a readback-verified write fails with `话术场景信息异常`. Treat older 10,000-character guidance as obsolete.
 10. Verify with `/ivr/findSceneList/{ivrId}` and run canvas-save validation: open `/script-graph?ivrId=<ivrId>` and confirm the page can save/update, or document why only simulated page-save validation was possible. Simulated validation must reject malformed frontend intent rows or foreign positive intent IDs. For domestic smart Agents, also validate `llmNodeOutputFormatConstraintEnabled`, constraint text, and one literal `{Agentintentlist}` across backend, frontend, and graph even when the Debug UI is hidden. Confirm business Prompt contains no duplicate platform-format block. Do not report success from API readback alone when the page-save path is unverified.
+    For an existing target, compare the exact post-migration/post-compaction payload before the write (also before any changed retry). Re-read the baseline and relevant config before submission. Complete the node's revision record with the readback comparison and actual canvas validation result.
 11. Delete temporary token files or auth dumps.
 
 ## Task Modes
